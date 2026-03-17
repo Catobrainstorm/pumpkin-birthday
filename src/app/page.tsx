@@ -680,7 +680,7 @@ export default function PumpkinBirthday() {
               backgroundClip:"text",
               animation:"shimmerBg 5s ease infinite",
               filter:"drop-shadow(0 0 40px rgba(212,175,55,0.4))"}}>
-              Her Future
+              What I envision of you
             </h2>
 
             {/* Vision image */}
