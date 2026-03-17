@@ -133,13 +133,14 @@ export default function PumpkinBirthday() {
   const unlock=()=>{
     if(code.trim()===UNLOCK_CODE){
       gsap.to(lockEl.current,{scale:1.03,duration:0.1,yoyo:true,repeat:1,
-        onComplete:()=>gsap.to(lockEl.current,{opacity:0,y:-60,duration:0.7,ease:"power3.in",
-          onComplete:()=>setPhase("unwrap")})});
+        onComplete:()=>{gsap.to(lockEl.current,{opacity:0,y:-60,duration:0.7,ease:"power3.in",
+          onComplete:()=>setPhase("unwrap")});}});
     } else {
       setErr(true);
-      gsap.fromTo(lockEl.current,{x:-12},{x:12,duration:0.07,repeat:5,yoyo:true,ease:"none",
-        onComplete:()=>gsap.set(lockEl.current,{x:0})});
-    }
+        gsap.to(lockEl.current,{scale:1.03,duration:0.1,yoyo:true,repeat:1,
+          onComplete:()=>{gsap.to(lockEl.current,{opacity:0,y:-60,duration:0.7,ease:"power3.in",
+            onComplete:()=>setPhase("unwrap")});}});
+            }
   };
 
   useEffect(()=>{
